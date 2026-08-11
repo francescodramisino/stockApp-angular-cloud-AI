@@ -1,0 +1,6 @@
+{
+  "allowedOrigins": [
+    "*"
+  ],
+  "supportCredentials": false
+}

@@ -1,0 +1,612 @@
+@import '../../styles/variables';
+
+.services-page {
+  color: $text-color;
+  font-family: $font-family-base;
+  line-height: $line-height-base;
+}
+
+// Hero Section
+.hero-section {
+  background: linear-gradient(135deg, darken($primary-color, 10%), $primary-color);
+  color: $text-light;
+  padding: $spacing-xxl 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+  }
+
+  .page-title {
+    font-family: $font-family-heading;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: $spacing-md;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: $font-size-lg;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+  }
+}
+
+// Content Section
+.content-section {
+  padding: $spacing-xxl 0;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+  }
+
+  h2 {
+    font-family: $font-family-heading;
+    font-size: $font-size-xl;
+    font-weight: 600;
+    margin-bottom: $spacing-lg;
+    color: $primary-color;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: $secondary-color;
+      margin-top: $spacing-sm;
+    }
+  }
+}
+
+// Intro Text
+.intro-text {
+  max-width: 800px;
+  margin: 0 auto $spacing-xxl;
+  text-align: center;
+
+  p {
+    font-size: $font-size-lg;
+    line-height: 1.7;
+    color: lighten($text-color, 10%);
+  }
+}
+
+// Services Showcase
+.services-showcase {
+  margin-bottom: $spacing-xxl;
+}
+
+// Featured Service
+.featured-service {
+  display: flex;
+  background-color: $card-background;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+  margin-bottom: $spacing-xl;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, $secondary-color, $accent-color);
+  }
+
+  .service-icon {
+    flex: 0 0 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba($secondary-color, 0.1);
+    padding: $spacing-lg;
+
+    i {
+      font-size: 3rem;
+      color: $secondary-color;
+    }
+  }
+
+  .service-content {
+    flex: 1;
+    padding: $spacing-xl;
+    position: relative;
+  }
+
+  .service-badge {
+    position: absolute;
+    top: $spacing-md;
+    right: $spacing-md;
+    background-color: $accent-color;
+    color: $text-light;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    letter-spacing: 1px;
+  }
+
+  h2 {
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-md;
+    padding-right: 80px; // Space for badge
+
+    &::after {
+      width: 80px;
+    }
+  }
+
+  p {
+    font-size: $font-size-base;
+    color: lighten($text-color, 15%);
+    line-height: 1.6;
+    margin-bottom: $spacing-lg;
+  }
+
+  .service-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: $spacing-lg;
+
+    li {
+      position: relative;
+      padding-left: $spacing-lg;
+      margin-bottom: $spacing-sm;
+      font-size: $font-size-sm;
+      color: lighten($text-color, 20%);
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: $success-color;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    color: $secondary-color;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color $transition-base;
+
+    i {
+      margin-left: $spacing-xs;
+      transition: transform $transition-base;
+    }
+
+    &:hover {
+      color: darken($secondary-color, 15%);
+
+      i {
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+// Services Grid
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: $spacing-lg;
+}
+
+.service-card {
+  background-color: $card-background;
+  border-radius: $border-radius-md;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-base, box-shadow $transition-base;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-md;
+
+    .service-icon {
+      transform: scale(1.05);
+    }
+  }
+
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba($secondary-color, 0.1);
+    border-radius: $border-radius-circle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: $spacing-md;
+    transition: transform $transition-base;
+
+    i {
+      font-size: 1.5rem;
+      color: $secondary-color;
+    }
+  }
+
+  h3 {
+    font-family: $font-family-heading;
+    font-size: $font-size-lg;
+    font-weight: 600;
+    margin-bottom: $spacing-sm;
+    color: $primary-color;
+  }
+
+  p {
+    font-size: $font-size-base;
+    color: lighten($text-color, 20%);
+    line-height: 1.6;
+    margin-bottom: $spacing-md;
+    flex-grow: 1;
+  }
+
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    color: $secondary-color;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color $transition-base;
+    align-self: flex-start;
+
+    i {
+      margin-left: $spacing-xs;
+      font-size: $font-size-sm;
+      transition: transform $transition-base;
+    }
+
+    &:hover {
+      color: darken($secondary-color, 15%);
+
+      i {
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+// Pricing Section
+.pricing-section {
+  margin-bottom: $spacing-xxl;
+  text-align: center;
+
+  h2 {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+
+    &::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: $spacing-lg;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.pricing-card {
+  background-color: $card-background;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+  overflow: hidden;
+  transition: transform $transition-base;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &.popular {
+    border: 2px solid $secondary-color;
+    transform: scale(1.05);
+    z-index: 1;
+
+    &:hover {
+      transform: scale(1.05) translateY(-5px);
+    }
+
+    .pricing-header {
+      background-color: rgba($secondary-color, 0.05);
+    }
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: 0;
+    right: $spacing-md;
+    background-color: $secondary-color;
+    color: $text-light;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: 0 0 $border-radius-sm $border-radius-sm;
+    z-index: 2;
+  }
+
+  .pricing-header {
+    padding: $spacing-xl $spacing-lg;
+    text-align: center;
+    border-bottom: 1px solid rgba($text-color, 0.1);
+
+    h3 {
+      font-family: $font-family-heading;
+      font-size: $font-size-lg;
+      font-weight: 600;
+      color: $primary-color;
+      margin-bottom: $spacing-sm;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: $primary-color;
+      margin-bottom: $spacing-sm;
+
+      span {
+        font-size: $font-size-sm;
+        font-weight: 400;
+        color: lighten($text-color, 30%);
+      }
+    }
+
+    p {
+      font-size: $font-size-sm;
+      color: lighten($text-color, 30%);
+    }
+  }
+
+  .pricing-features {
+    padding: $spacing-lg;
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+
+      li {
+        position: relative;
+        padding: $spacing-sm 0 $spacing-sm $spacing-lg;
+        font-size: $font-size-sm;
+        color: lighten($text-color, 20%);
+        border-bottom: 1px solid rgba($text-color, 0.05);
+
+        &::before {
+          content: '✓';
+          position: absolute;
+          left: 0;
+          color: $success-color;
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+
+  .pricing-cta {
+    padding: $spacing-lg;
+    text-align: center;
+
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      font-family: $font-family-base;
+      font-size: $font-size-base;
+      font-weight: 500;
+      padding: $spacing-sm $spacing-xl;
+      border-radius: $border-radius-md;
+      text-decoration: none;
+      transition: all $transition-base;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: $secondary-color;
+      color: $text-light;
+
+      &:hover {
+        background-color: darken($secondary-color, 10%);
+      }
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: $secondary-color;
+      border: 1px solid $secondary-color;
+
+      &:hover {
+        background-color: rgba($secondary-color, 0.1);
+      }
+    }
+  }
+}
+
+// CTA Section
+.cta-section {
+  background-color: rgba($light-color, 0.5);
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  text-align: center;
+
+  .cta-content {
+    max-width: 800px;
+    margin: 0 auto;
+
+    h2 {
+      font-size: $font-size-xl;
+      margin-bottom: $spacing-md;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    p {
+      font-size: $font-size-base;
+      color: lighten($text-color, 15%);
+      margin-bottom: $spacing-lg;
+    }
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-md;
+
+    .btn-primary, .btn-outline {
+      display: inline-block;
+      font-family: $font-family-base;
+      font-size: $font-size-base;
+      font-weight: 500;
+      padding: $spacing-md $spacing-xl;
+      border-radius: $border-radius-md;
+      text-decoration: none;
+      transition: all $transition-base;
+    }
+
+    .btn-primary {
+      background-color: $secondary-color;
+      color: $text-light;
+
+      &:hover {
+        background-color: darken($secondary-color, 10%);
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: $primary-color;
+      border: 1px solid $primary-color;
+
+      &:hover {
+        background-color: rgba($primary-color, 0.05);
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+// Responsive Adjustments
+@media (max-width: $breakpoint-lg) {
+  .featured-service {
+    flex-direction: column;
+
+    .service-icon {
+      flex: 0 0 auto;
+      padding: $spacing-lg 0;
+      width: 100%;
+    }
+  }
+
+  .pricing-card.popular {
+    transform: scale(1);
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .hero-section {
+    padding: $spacing-xl 0;
+
+    .page-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    gap: $spacing-sm;
+
+    .btn-primary, .btn-outline {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .hero-section {
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: $font-size-base;
+    }
+  }
+
+  .content-section {
+    padding: $spacing-xl 0;
+  }
+
+  .intro-text p {
+    font-size: $font-size-base;
+  }
+
+  .featured-service {
+    .service-content {
+      padding: $spacing-lg;
+    }
+
+    h2 {
+      font-size: $font-size-lg;
+      padding-right: 0;
+      margin-top: $spacing-lg;
+    }
+
+    .service-badge {
+      top: $spacing-sm;
+      right: $spacing-sm;
+    }
+  }
+}

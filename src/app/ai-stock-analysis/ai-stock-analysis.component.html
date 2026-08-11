@@ -1,0 +1,64 @@
+<div class="ai-analysis-container">
+  <h3>Analisi AI dei Dati Finanziari</h3>
+  
+  <div *ngIf="!stockData" class="empty-state">
+    <p>Cerca un titolo azionario nella sezione sopra per generare un'analisi AI.</p>
+  </div>
+  
+  <div *ngIf="stockData && !aiAnalysis && !isLoading" class="analysis-actions">
+    <p class="stock-info">
+      Dati disponibili per <strong>{{ stockData.symbol }}</strong>
+      ({{ stockData.lastUpdate | date:'medium' }})
+    </p>
+    <button (click)="generateAnalysis()" class="generate-button">
+      <i class="fas fa-robot"></i> Genera Analisi con AI
+    </button>
+    <p class="model-info">Powered by AI Analysis (Modalità Demo)</p>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Generazione dell'analisi in corso con AI...</p>
+    <p class="loading-info">Questo processo potrebbe richiedere fino a 2 minuti, a seconda del carico del servizio AI.</p>
+    <p class="loading-tip">Stiamo analizzando i dati di mercato per generare un articolo completo. Grazie per la pazienza.</p>
+  </div>
+  
+  <div *ngIf="errorMessage" class="error-message">
+    <i class="fas fa-exclamation-circle"></i> {{ errorMessage }}
+  </div>
+  
+  <div *ngIf="aiAnalysis" class="analysis-result">
+    <div class="analysis-header">
+      <input 
+        type="text" 
+        [value]="analysisTitle" 
+        (input)="editAnalysisTitle($event)" 
+        class="analysis-title-input"
+        placeholder="Titolo dell'analisi"
+      />
+      <button (click)="publishToArticles()" class="publish-analysis-button">
+        <i class="fas fa-file-export"></i> Pubblica come Articolo
+      </button>
+    </div>
+    
+    <div class="analysis-content">
+      <div *ngFor="let paragraph of formatAnalysisContent(aiAnalysis)">
+        <h2 *ngIf="paragraph.type === 'heading'" class="analysis-heading">{{ paragraph.content }}</h2>
+        <h3 *ngIf="paragraph.type === 'subheading'" class="analysis-subheading">{{ paragraph.content }}</h3>
+        <p *ngIf="paragraph.type === 'paragraph'" class="analysis-paragraph">{{ paragraph.content }}</p>
+        <ul *ngIf="paragraph.type === 'list'" class="analysis-list">
+          <li *ngFor="let item of paragraph.items">{{ item }}</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="analysis-footer">
+      <p class="ai-disclaimer">
+        <i class="fas fa-info-circle"></i>
+        Questa analisi è stata generata automaticamente in modalità demo
+        e potrebbe richiedere revisione prima della pubblicazione.
+      </p>
+      <p class="ai-powered">Analisi generata localmente in modalità demo</p>
+    </div>
+  </div>
+</div>

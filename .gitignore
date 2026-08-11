@@ -1,0 +1,93 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# System files
+.DS_Store
+Thumbs.db
+
+# ⚠️ SECURITY: Never commit configuration files containing secrets! ⚠️
+# Backend (CRITICAL - Contains API keys and database credentials)
+api/local.settings.json
+api/appsettings.json
+api/appsettings.*.json
+api/.env
+api/.env.local
+api/.env.*.local
+
+# Frontend environment overrides (local development only)
+src/environments/environment.local.ts
+src/environments/environment.*.local.ts
+
+# Azure Functions and deployment
+local.settings.json
+.env
+.env.local
+.env.*.local
+
+# SWA Database configurations
+swa-db-connections/staticwebapp.database.config.json
+swa-db-connections/staticwebapp.database.connections.json
+
+# Private keys, certificates, and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.der
+*.crt
+**/private/
+**/secrets/
+.aws/
+.azure/
+.gcp/
+credentials.json
+secrets.json
+**/config/secrets.js
+**/config/credentials.js
+
+# Environment files
+.env*
+!.env.example
+!.env.*.example
+.secrets*
+
+# Logs
+logs/
+*.log
+lerna-debug.log*

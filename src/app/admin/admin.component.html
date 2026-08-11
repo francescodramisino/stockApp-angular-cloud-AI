@@ -1,0 +1,121 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <div class="admin-actions">
+      <button (click)="logout()" class="logout-button">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Article Creation/Editing Section -->
+  <section class="form-section">
+    <h2>{{ editingIndex !== null ? 'Edit Article' : 'Create New Article' }}</h2>
+
+    <input
+      type="text"
+      [(ngModel)]="customTitle"
+      placeholder="Enter article title"
+      class="input-field"
+    />
+
+    <textarea
+      [(ngModel)]="customText"
+      placeholder="Write your article content here..."
+      class="textarea-field"
+    ></textarea>
+
+    <button (click)="publishCustomText()" class="publish-button">
+      <i class="fas {{ editingIndex !== null ? 'fa-save' : 'fa-plus-circle' }}"></i>
+      {{ editingIndex !== null ? 'Update Article' : 'Publish Article' }}
+    </button>
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+  </section>
+
+  <!-- Published Articles Section -->
+  <section>
+    <div class="section-header">
+      <h2>Published Articles</h2>
+    </div>
+
+    <div *ngIf="articles.length === 0" class="empty-state">
+      <p>No articles published yet. Create your first article above.</p>
+    </div>
+
+    <div class="articles-grid">
+      <div *ngFor="let article of articles; let i = index" class="article">
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.description }}</p>
+        <div class="article-actions">
+          <button (click)="editArticle(i)" class="edit-button">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+          <button (click)="deleteArticle(i)" class="delete-button">
+            <i class="fas fa-trash-alt"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stock Data Section -->
+  <section class="stock-section">
+    <h2>Stock Market Data</h2>
+
+    <div class="form-section">
+      <input
+        type="text"
+        [(ngModel)]="stockSymbol"
+        placeholder="Enter stock symbol (e.g., AAPL, MSFT, GOOGL)"
+        class="input-field"
+      />
+
+      <button (click)="getStockData()" class="publish-button">
+        <i class="fas fa-chart-line"></i> Fetch Stock Data
+      </button>
+    </div>
+
+    <div *ngIf="stockData" class="stock-data">
+      <h3>Stock Data for {{ stockData.symbol }}</h3>
+
+      <div class="stock-grid">
+        <div class="stock-item">
+          <strong>Last Update</strong>
+          <span>{{ stockData.lastUpdate | date:'medium' }}</span>
+        </div>
+
+        <div class="stock-item">
+          <strong>Open</strong>
+          <span>{{ stockData.open | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+
+        <div class="stock-item">
+          <strong>High</strong>
+          <span>{{ stockData.high | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+
+        <div class="stock-item">
+          <strong>Low</strong>
+          <span>{{ stockData.low | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+
+        <div class="stock-item">
+          <strong>Close</strong>
+          <span>{{ stockData.close | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+
+        <div class="stock-item">
+          <strong>Volume</strong>
+          <span>{{ stockData.volume | number }}</span>
+        </div>
+      </div>
+
+      <!-- AI Analysis Component -->
+      <app-ai-stock-analysis
+        [stockData]="stockData"
+        (publishArticle)="handlePublishAiArticle($event)"
+      ></app-ai-stock-analysis>
+    </div>
+  </section>
+</div>

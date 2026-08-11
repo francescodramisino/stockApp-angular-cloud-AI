@@ -1,0 +1,429 @@
+@import '../../styles/variables';
+
+.admin-container {
+  max-width: 1000px;
+  margin: $spacing-xl auto;
+  padding: $spacing-xl;
+  background-color: $background-color;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+  animation: fadeIn 0.5s ease-out;
+}
+
+// Header section
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-xl;
+  border-bottom: 1px solid rgba($primary-color, 0.1);
+  padding-bottom: $spacing-lg;
+}
+
+.admin-actions {
+  display: flex;
+  gap: $spacing-md;
+}
+
+h1 {
+  color: $primary-color;
+  font-family: $font-family-heading;
+  font-weight: 700;
+  font-size: 2rem;
+  margin: 0;
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 3px;
+    background-color: $secondary-color;
+    bottom: -10px;
+    left: 0;
+    border-radius: 2px;
+  }
+}
+
+h2 {
+  color: $primary-color;
+  font-family: $font-family-heading;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: $spacing-xl 0 $spacing-lg;
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 2px;
+    background-color: $secondary-color;
+    bottom: -8px;
+    left: 0;
+    border-radius: 2px;
+  }
+}
+
+// Form elements
+.form-section {
+  background-color: $card-background;
+  padding: $spacing-lg;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  margin-bottom: $spacing-xl;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+.input-field, .textarea-field {
+  width: 100%;
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  border: 1px solid rgba($primary-color, 0.1);
+  border-radius: $border-radius-md;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  transition: all $transition-base;
+  background-color: rgba(255, 255, 255, 0.9);
+
+  &:focus {
+    outline: none;
+    border-color: $secondary-color;
+    box-shadow: 0 0 0 3px rgba($secondary-color, 0.1);
+  }
+
+  &::placeholder {
+    color: lighten($text-color, 40%);
+    font-weight: 300;
+  }
+}
+
+.textarea-field {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+// Buttons
+.button {
+  padding: $spacing-sm $spacing-lg;
+  border: none;
+  border-radius: $border-radius-md;
+  cursor: pointer;
+  font-family: $font-family-base;
+  font-weight: 500;
+  font-size: $font-size-base;
+  transition: all $transition-base;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba($secondary-color, 0.2);
+  }
+
+  i {
+    margin-right: $spacing-xs;
+  }
+}
+
+.publish-button {
+  @extend .button;
+  background-color: $secondary-color;
+  color: $text-light;
+  padding: $spacing-md $spacing-xl;
+  width: 100%;
+
+  &:hover {
+    background-color: darken($secondary-color, 10%);
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.logout-button {
+  @extend .button;
+  background-color: transparent;
+  color: $primary-color;
+  border: 1px solid $primary-color;
+  padding: $spacing-sm $spacing-lg;
+
+  &:hover {
+    background-color: $primary-color;
+    color: $text-light;
+    transform: translateY(-2px);
+    box-shadow: $shadow-sm;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+
+
+.edit-button {
+  @extend .button;
+  background-color: $warning-color;
+  color: darken($warning-color, 30%);
+  margin-right: $spacing-sm;
+
+  &:hover {
+    background-color: darken($warning-color, 10%);
+    color: $text-light;
+  }
+}
+
+.delete-button {
+  @extend .button;
+  background-color: rgba($danger-color, 0.1);
+  color: $danger-color;
+
+  &:hover {
+    background-color: $danger-color;
+    color: $text-light;
+  }
+}
+
+.cleanup-button {
+  @extend .button;
+  background-color: rgba($primary-color, 0.1);
+  color: $primary-color;
+  margin-left: auto;
+  
+  &:hover {
+    background-color: $primary-color;
+    color: $text-light;
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      background-color: rgba($primary-color, 0.1);
+      color: $primary-color;
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+// Articles section
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $spacing-lg;
+  margin-top: $spacing-lg;
+}
+
+.article {
+  background-color: $card-background;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  padding: $spacing-lg;
+  transition: all $transition-base;
+  border-top: 3px solid $secondary-color;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-md;
+  }
+
+  h3 {
+    color: $primary-color;
+    font-family: $font-family-heading;
+    font-weight: 600;
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-sm;
+    line-height: 1.3;
+  }
+
+  p {
+    color: $text-color;
+    font-size: $font-size-base;
+    line-height: 1.5;
+    margin-bottom: $spacing-md;
+    flex-grow: 1;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .article-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: auto;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-xl;
+  background-color: rgba($light-color, 0.5);
+  border-radius: $border-radius-md;
+  border: 1px dashed lighten($primary-color, 50%);
+  color: lighten($text-color, 20%);
+  font-size: $font-size-lg;
+}
+
+// Stock data section
+.stock-section {
+  background-color: $card-background;
+  padding: $spacing-lg;
+  border-radius: $border-radius-md;
+  box-shadow: $shadow-sm;
+  margin-top: $spacing-xl;
+}
+
+.stock-data {
+  background-color: rgba($light-color, 0.5);
+  border-radius: $border-radius-md;
+  padding: $spacing-lg;
+  margin-top: $spacing-lg;
+  border-left: 3px solid $secondary-color;
+
+  h3 {
+    color: $primary-color;
+    font-family: $font-family-heading;
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+  }
+
+  .stock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: $spacing-md;
+  }
+
+  .stock-item {
+    padding: $spacing-md;
+    background-color: $card-background;
+    border-radius: $border-radius-sm;
+    box-shadow: $shadow-sm;
+
+    strong {
+      display: block;
+      color: $primary-color;
+      margin-bottom: $spacing-xs;
+      font-size: $font-size-sm;
+    }
+
+    span {
+      font-size: $font-size-lg;
+      font-weight: 500;
+    }
+  }
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background-color: rgba($primary-color, 0.1);
+  margin: $spacing-xl 0;
+}
+
+.error-message {
+  color: $danger-color;
+  background-color: rgba($danger-color, 0.1);
+  padding: $spacing-md;
+  border-radius: $border-radius-md;
+  margin-top: $spacing-md;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '⚠️';
+    margin-right: $spacing-sm;
+    font-size: $font-size-lg;
+  }
+}
+
+.cleanup-message {
+  color: $secondary-color;
+  background-color: rgba($secondary-color, 0.1);
+  padding: $spacing-md;
+  border-radius: $border-radius-md;
+  margin-top: $spacing-md;
+  margin-bottom: $spacing-md;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '✅';
+    margin-right: $spacing-sm;
+    font-size: $font-size-lg;
+  }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  
+  .section-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+
+
+/* Rimuovere completamente questo contenuto */
+.cleanup-message {
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border-left: 4px solid #198754;
+}
+
+// Responsive styles
+@media (max-width: $breakpoint-md) {
+  .admin-container {
+    padding: $spacing-lg;
+    margin: $spacing-lg auto;
+  }
+
+  .admin-header {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: $spacing-md;
+  }
+
+  .logout-button {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stock-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .stock-grid {
+    grid-template-columns: 1fr;
+  }
+}

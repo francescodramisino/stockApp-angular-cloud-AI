@@ -1,0 +1,94 @@
+{
+  "routes": [
+    {
+      "route": "/alphavantage/*",
+      "methods": [
+        "GET"
+      ],
+      "rewrite": "https://www.alphavantage.co/query?{rest}",
+      "allowedRoles": [
+        "anonymous",
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/api/*",
+      "methods": [
+        "post",
+        "put",
+        "delete",
+        "options",
+        "get"
+      ],
+      "allowedRoles": [
+        "anonymous",
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/admin/*",
+      "allowedRoles": [
+        "authenticated"
+      ]
+    },
+    {
+      "route": "/*",
+      "serve": "/index.html",
+      "statusCode": 200
+    }
+  ],
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/images/*.{png,jpg,gif}",
+      "/css/*",
+      "/js/*",
+      "/api/*"
+    ]
+  },
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/index.html",
+      "statusCode": 200
+    }
+  },
+  "globalHeaders": {
+    "content-security-policy": "default-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://fonts.gstatic.com https://www.alphavantage.co https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; img-src 'self' data: https://*.unsplash.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; connect-src 'self' https://www.alphavantage.co https://stocksapp-cosmos.documents.azure.com api://* *;",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Title, HTTP-Referer",
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Max-Age": "86400"
+  },
+  "networking": {
+    "allowedIpRanges": [
+      "0.0.0.0/0"
+    ]
+  },
+  "dataApiLocation": "swa-db-connections",
+  "database": {
+    "cosmosdb": {
+      "connectionStringSettingName": "COSMOS_CONNECTION_STRING"
+    }
+  },
+  "mimeTypes": {
+    ".json": "text/json"
+  },
+  "platform": {
+    "apiRuntime": "node:16"
+  },
+  "functions": {
+    "api": {
+      "appSettings": {
+        "COSMOS_ENDPOINT": "https://stocksapp-cosmos.documents.azure.com:443/",
+        "COSMOS_KEY": "KEY_DA_AGGIUNGERE",
+        "COSMOS_DATABASE": "StocksAppDB",
+        "COSMOS_CONTAINER": "Articles",
+        "COSMOS_CONNECTION_STRING": "AccountEndpoint=https://stocksapp-cosmos.documents.azure.com:443/;AccountKey=KEY_DA_AGGIUNGERE;",
+        "WEBSITE_NODE_DEFAULT_VERSION": "~16",
+        "SCM_DO_BUILD_DURING_DEPLOYMENT": "true",
+        "AZURE_FUNCTIONS_ENVIRONMENT": "Production"
+      }
+    }
+  }
+}

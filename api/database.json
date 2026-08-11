@@ -1,0 +1,20 @@
+{
+  "collections": [
+    {
+      "name": "Articles",
+      "shardKey": "id",
+      "indexes": [
+        {
+          "key": { "id": 1 },
+          "name": "id_index",
+          "unique": true
+        },
+        {
+          "key": { "createdAt": 1 },
+          "name": "createdAt_index"
+        }
+      ],
+      "schema": "database-schema.json"
+    }
+  ]
+}

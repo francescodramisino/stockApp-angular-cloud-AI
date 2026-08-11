@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/staticwebapp.database.mappings.json",
+  "mappings": {
+    "Articles": {
+      "connection": "cosmosdb",
+      "source": "Articles",
+      "schema": "Articles"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/staticwebapp.database.json",
+  "database": {
+    "cosmosdb": {
+      "connectionStringSettingName": "COSMOS_CONNECTION_STRING"
+    }
+  }
+}

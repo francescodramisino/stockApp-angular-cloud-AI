@@ -1,0 +1,172 @@
+@import '../../styles/variables';
+
+.login-container {
+  max-width: 450px;
+  margin: $spacing-xxl auto;
+  padding: $spacing-xl;
+  background-color: $card-background;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-lg;
+  text-align: center;
+  transition: transform $transition-base, box-shadow $transition-base;
+  animation: fadeIn 0.6s ease-out;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    color: $primary-color;
+    margin-bottom: $spacing-lg;
+    font-family: $font-family-heading;
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 3px;
+      background-color: $secondary-color;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+  }
+
+  form {
+    margin-top: $spacing-xl;
+  }
+
+  .form-group {
+    margin-bottom: $spacing-lg;
+    text-align: left;
+    position: relative;
+
+    label {
+      display: block;
+      margin-bottom: $spacing-sm;
+      font-weight: 500;
+      color: $text-color;
+      transition: color $transition-base;
+    }
+
+    input {
+      width: 100%;
+      padding: $spacing-md;
+      font-size: $font-size-base;
+      border: 1px solid #ddd;
+      border-radius: $border-radius-md;
+      transition: all $transition-base;
+      background-color: rgba(255, 255, 255, 0.9);
+
+      &:focus {
+        outline: none;
+        border-color: $secondary-color;
+        box-shadow: 0 0 0 3px rgba($secondary-color, 0.2);
+      }
+
+      &::placeholder {
+        color: #aaa;
+        opacity: 0.7;
+      }
+    }
+
+    &:focus-within label {
+      color: $secondary-color;
+    }
+  }
+
+  button {
+    background-color: $secondary-color;
+    color: white;
+    border: none;
+    padding: $spacing-md $spacing-xl;
+    border-radius: $border-radius-md;
+    cursor: pointer;
+    font-size: $font-size-base;
+    font-weight: 500;
+    transition: all $transition-base;
+    width: 100%;
+    margin-top: $spacing-md;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      background-color: darken($secondary-color, 10%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+
+    &:focus:not(:active)::after {
+      animation: ripple 1s ease-out;
+    }
+  }
+
+  .error-message {
+    color: $danger-color;
+    margin-top: $spacing-md;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    padding: $spacing-sm;
+    background-color: rgba($danger-color, 0.1);
+    border-radius: $border-radius-sm;
+    animation: shake 0.5s ease-in-out;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(40, 40);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive styles */
+@media (max-width: $breakpoint-md) {
+  .login-container {
+    max-width: 90%;
+    margin: $spacing-lg auto;
+    padding: $spacing-lg;
+  }
+}

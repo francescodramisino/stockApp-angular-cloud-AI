@@ -1,0 +1,316 @@
+@import '../../styles/variables';
+
+.about-page {
+  color: $text-color;
+  font-family: $font-family-base;
+  line-height: $line-height-base;
+}
+
+// Hero Section
+.hero-section {
+  background: linear-gradient(135deg, $primary-color, darken($secondary-color, 15%));
+  color: $text-light;
+  padding: $spacing-xxl 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+    opacity: 0.1;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+  }
+
+  .page-title {
+    font-family: $font-family-heading;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: $spacing-md;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: $font-size-lg;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+  }
+}
+
+// Content Section
+.content-section {
+  padding: $spacing-xxl 0;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+  }
+
+  h2 {
+    font-family: $font-family-heading;
+    font-size: $font-size-xl;
+    font-weight: 600;
+    margin-bottom: $spacing-lg;
+    color: $primary-color;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: $secondary-color;
+      margin-top: $spacing-sm;
+    }
+  }
+}
+
+// Intro Text
+.intro-text {
+  max-width: 800px;
+  margin: 0 auto $spacing-xxl;
+  text-align: center;
+
+  p {
+    font-size: $font-size-lg;
+    line-height: 1.7;
+    color: lighten($text-color, 10%);
+  }
+}
+
+// About Grid
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: $spacing-xl;
+  margin-bottom: $spacing-xxl;
+}
+
+.about-card {
+  background-color: $card-background;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  box-shadow: $shadow-md;
+  transition: transform $transition-base, box-shadow $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-lg;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background-color: $secondary-color;
+  }
+
+  &.vision-card::before {
+    background-color: $accent-color;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    color: $secondary-color;
+    margin-bottom: $spacing-md;
+
+    .vision-card & {
+      color: $accent-color;
+    }
+  }
+
+  h2 {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-md;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  p {
+    font-size: $font-size-base;
+    color: lighten($text-color, 15%);
+    line-height: 1.6;
+  }
+}
+
+// Features Section
+.features-section {
+  margin-bottom: $spacing-xxl;
+  text-align: center;
+
+  h2 {
+    text-align: center;
+
+    &::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+}
+
+.feature-item {
+  background-color: $card-background;
+  border-radius: $border-radius-md;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-base;
+
+  &:hover {
+    transform: translateY(-3px);
+
+    .feature-icon {
+      transform: scale(1.1);
+    }
+  }
+
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba($secondary-color, 0.1);
+    border-radius: $border-radius-circle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto $spacing-md;
+    transition: transform $transition-base;
+
+    i {
+      font-size: 1.5rem;
+      color: $secondary-color;
+    }
+  }
+
+  h3 {
+    font-family: $font-family-heading;
+    font-size: $font-size-base;
+    font-weight: 600;
+    margin-bottom: $spacing-sm;
+    color: $primary-color;
+  }
+
+  p {
+    font-size: $font-size-sm;
+    color: lighten($text-color, 20%);
+    line-height: 1.5;
+  }
+}
+
+// Team Section
+.team-section {
+  text-align: center;
+  padding: $spacing-xl;
+  background-color: rgba($light-color, 0.5);
+  border-radius: $border-radius-lg;
+
+  h2 {
+    text-align: center;
+
+    &::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  .section-intro {
+    max-width: 700px;
+    margin: 0 auto $spacing-lg;
+    font-size: $font-size-base;
+    color: lighten($text-color, 15%);
+  }
+
+  .cta-button {
+    margin-top: $spacing-lg;
+
+    .btn-primary {
+      display: inline-block;
+      background-color: $secondary-color;
+      color: $text-light;
+      font-family: $font-family-base;
+      font-size: $font-size-base;
+      font-weight: 500;
+      padding: $spacing-md $spacing-xl;
+      border-radius: $border-radius-md;
+      text-decoration: none;
+      transition: background-color $transition-base, transform $transition-base;
+
+      &:hover {
+        background-color: darken($secondary-color, 10%);
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+// Responsive Adjustments
+@media (max-width: $breakpoint-md) {
+  .hero-section {
+    padding: $spacing-xl 0;
+
+    .page-title {
+      font-size: 2.5rem;
+    }
+  }
+
+  .about-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-item {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .hero-section {
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .subtitle {
+      font-size: $font-size-base;
+    }
+  }
+
+  .content-section {
+    padding: $spacing-xl 0;
+  }
+
+  .intro-text p {
+    font-size: $font-size-base;
+  }
+}

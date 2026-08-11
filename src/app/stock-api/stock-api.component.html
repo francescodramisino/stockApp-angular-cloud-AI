@@ -1,0 +1,54 @@
+<div class="stock-api-container">
+  <h2>Stock Market Data</h2>
+
+  <div class="form-section">
+    <input
+      type="text"
+      [(ngModel)]="stockSymbol"
+      placeholder="Enter stock symbol (e.g., AAPL, MSFT, GOOGL)"
+      class="input-field"
+    />
+
+    <button (click)="getStockData()" class="fetch-button">
+      Fetch Stock Data
+    </button>
+  </div>
+
+  <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+  <div *ngIf="stockData" class="stock-data">
+    <h3>Stock Data for {{ stockData.symbol }}</h3>
+
+    <div class="stock-grid">
+      <div class="stock-item">
+        <strong>Last Update</strong>
+        <span>{{ stockData.lastUpdate }}</span>
+      </div>
+
+      <div class="stock-item">
+        <strong>Open</strong>
+        <span>{{ stockData.open }}</span>
+      </div>
+
+      <div class="stock-item">
+        <strong>High</strong>
+        <span>{{ stockData.high }}</span>
+      </div>
+
+      <div class="stock-item">
+        <strong>Low</strong>
+        <span>{{ stockData.low }}</span>
+      </div>
+
+      <div class="stock-item">
+        <strong>Close</strong>
+        <span>{{ stockData.close }}</span>
+      </div>
+
+      <div class="stock-item">
+        <strong>Volume</strong>
+        <span>{{ stockData.volume }}</span>
+      </div>
+    </div>
+  </div>
+</div>

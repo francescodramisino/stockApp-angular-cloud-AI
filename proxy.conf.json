@@ -1,0 +1,17 @@
+{
+  "/api": {
+    "target": "http://localhost:7071",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/openrouter-api": {
+    "target": "https://openrouter.ai",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/openrouter-api": "/api"
+    },
+    "logLevel": "debug"
+  }
+}

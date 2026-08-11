@@ -1,0 +1,10 @@
+{
+  "type": "cosmosdb",
+  "connectionInfo": {
+    "endpoint": "https://stocksapp-cosmos.documents.azure.com:443/",
+    "database": "StocksAppDB",
+    "container": "Articles",
+    "partitionKey": "/id",
+    "authType": "masterKey"
+  }
+}

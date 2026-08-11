@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>StocksApp</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Chart.js - Caricato direttamente nell'HTML principale -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js" integrity="sha512-ElRFoEQdI5Ht6kZvyzXhcG0NTdzvJXknJeqUPYspYlTp5BzxXEOTFzd83ZqxoANp2xvxe1JySBk999mNVj0zg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Fallback per Chart.js -->
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      if (typeof Chart === 'undefined') {
+        console.warn('Chart.js non caricato, provo a caricarlo manualmente');
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js';
+        script.async = true;
+        document.head.appendChild(script);
+      } else {
+        console.log('Chart.js caricato correttamente');
+      }
+    });
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
